@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>နှစ်ခုကျော် နင်ဂျာကဒ်စီဂိမ်း - Naruto Shinobi Skip Two</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Myanmar & Inter & Russo One -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Konoha Midnight & Chakra Theme */
+        body {
+            font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 55%, #070b14 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle Japanese Seigaiha / Shinobi Grid Pattern */
+        .shinobi-bg {
+            background-image: 
+                radial-gradient(rgba(255, 107, 0, 0.06) 1.5px, transparent 0),
+                radial-gradient(rgba(0, 180, 216, 0.05) 1.5px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Ninja Collectible Card Base */
+        .ninja-card {
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stack-slot {
+            transition: all 0.25s ease;
+        }
+
+        /* Selected Stack: Fiery Naruto Chakra Glow */
+        .stack-selected .top-card {
+            transform: translateY(-14px) scale(1.05);
+            box-shadow: 0 16px 32px rgba(255, 107, 0, 0.65), 0 0 0 3px #ff6b00, 0 0 20px rgba(255, 209, 102, 0.5);
+            z-index: 30;
+        }
+
+        /* Valid Target: Rasengan Chakra Blue Pulse */
+        .stack-target {
+            cursor: pointer;
+        }
+        .stack-target .top-card {
+            box-shadow: 0 0 0 3px #00b4d8, 0 12px 26px rgba(0, 180, 216, 0.6);
+            animation: chakraPulse 1.3s infinite;
+        }
+
+        /* Hint Highlight */
+        .stack-hint-from .top-card {
+            box-shadow: 0 0 0 4px #ff6b00, 0 12px 26px rgba(255, 107, 0, 0.7);
+            transform: translateY(-10px);
+        }
+        .stack-hint-to .top-card {
+            box-shadow: 0 0 0 4px #ffd166, 0 12px 26px rgba(255, 209, 102, 0.7);
+            animation: chakraPulse 0.9s infinite;
+        }
+
+        @keyframes chakraPulse {
+            0%, 100% { transform: translateY(-4px) scale(1.02); }
+            50% { transform: translateY(-9px) scale(1.05); }
+        }
+
+        /* Card Land Animation */
+        @keyframes cardLand {
+            0% { transform: scale(1.18) translateY(-20px); }
+            60% { transform: scale(0.95) translateY(3px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+        .animate-land {
+            animation: cardLand 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(20px) scale(0.88); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .modal-pop {
+            animation: floatUp 0.35s ease-out forwards;
+        }
+
+        /* Shinobi Action Buttons */
+        .shinobi-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+        }
+        .shinobi-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+        }
+        .shinobi-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Slow Shuriken Spin for Decoration */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .shuriken-spin {
+            animation: slowSpin 16s linear infinite;
+        }
+    </style>
+</head>
+<body class="shinobi-bg flex flex-col justify-between">
+
+    <!-- Top Header & Controls -->
+    <header class="w-full max-w-6xl mx-auto px-3 pt-3 sm:pt-4 pb-2">
+        <div class="bg-slate-900/85 backdrop-blur-md border border-orange-500/30 rounded-2xl p-3 sm:p-4 shadow-2xl relative overflow-hidden">
+            <!-- Decorative Shuriken Watermark -->
+            <svg class="shuriken-spin absolute -right-8 -top-8 w-28 h-28 text-orange-500/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 0 L62 38 L100 50 L62 62 L50 100 L38 62 L0 50 L38 38 Z M50 40 A10 10 0 1 0 50 60 A10 10 0 1 0 50 40 Z"/>
+            </svg>
+
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 relative z-10">
+                <!-- Title & Subtitle -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <!-- Konoha Swirl Badge -->
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/30 border border-amber-200/50 shrink-0">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 12c0-1.5 1.2-2.5 2.5-2.5 2 0 3.5 1.8 3.5 4 0 3-2.5 5.5-5.5 5.5-4 0-7.5-3.3-7.5-7.5C5 6.8 9 3 14 3c3.5 0 6.5 2 8 5"/>
+                                <path d="M3 16l3-3"/>
+                                <path d="M19 5l2-2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-orange-400 tracking-wide">
+                                နှစ်ခုကျော် နင်ဂျာကဒ်စီဂိမ်း
+                            </h1>
+                            <p class="text-[11px] sm:text-xs text-slate-300/90 mt-0.5">
+                                NARUTO SHINOBI • အလယ်မှာ ၂ ပုံကျော်ပြီး ၂ ထပ်စီတွဲပါ
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- How to Play Toggle Button (Mobile) -->
+                    <button id="btn-help" class="md:hidden bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold px-3 py-2 rounded-xl border border-orange-500/40 shrink-0">
+                        📜 ကစားနည်း
+                    </button>
+                </div>
+
+                <!-- Card Count Selector (8, 12, 14, 16) -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs sm:text-sm text-slate-300 font-medium mr-0.5">နင်ဂျာအရေအတွက်:</span>
+                    <div id="count-selector" class="inline-flex bg-slate-950/90 p-1 rounded-xl border border-slate-700/80 gap-1">
+                        <button data-count="8" class="count-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 shadow">
+                            ၈ ကဒ်
+                        </button>
+                        <button data-count="12" class="count-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+                            ၁၂ ကဒ်
+                        </button>
+                        <button data-count="14" class="count-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+                            ၁၄ ကဒ်
+                        </button>
+                        <button data-count="16" class="count-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+                            ၁၆ ကဒ်
+                        </button>
+                    </div>
+
+                    <button id="btn-help-desktop" class="hidden md:inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-orange-500/40 ml-1 transition">
+                        <span>📜</span>
+                        <span>ကစားနည်း</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-bar: Game Mode, Stats & Progress -->
+            <div class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm relative z-10">
+                <!-- Mode Switch -->
+                <div class="flex items-center gap-2">
+                    <span class="text-orange-400 font-semibold">မစ်ရှင်ပုံစံ:</span>
+                    <select id="mode-select" class="bg-slate-950 border border-slate-700 text-amber-200 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <option value="pairs">၂ ထပ်စီတွဲမယ် (စုံတွဲ)</option>
+                        <option value="single_pile">၁ ပုံတည်းစုမယ်</option>
+                    </select>
+                </div>
+
+                <!-- Live Stats -->
+                <div class="flex items-center gap-3 sm:gap-5 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-slate-400">ပြီးစီးမှု:</span>
+                        <span id="stat-progress" class="font-bold text-amber-400 text-sm sm:text-base">0 / 4 တွဲ</span>
+                    </div>
+                    <div class="w-px h-4 bg-slate-700"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-slate-400">ရွှေ့အကြိမ်:</span>
+                        <span id="stat-moves" class="font-bold text-sky-400">0</span>
+                    </div>
+                    <div class="w-px h-4 bg-slate-700"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-slate-400">အချိန်:</span>
+                        <span id="stat-timer" class="font-bold text-slate-200 font-mono">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Status / Chakra Scroll Toast Banner -->
+    <div class="w-full max-w-6xl mx-auto px-3 my-1">
+        <div id="status-banner" class="bg-slate-900/90 border border-sky-500/30 rounded-xl px-4 py-2 text-center text-xs sm:text-sm text-slate-100 shadow-lg flex items-center justify-center gap-2">
+            <span id="status-icon">🌀</span>
+            <span id="status-text">ရွှေ့လိုသော နင်ဂျာကဒ်တစ်ခုကို နှိပ်ပါ (အလယ်မှာ ၂ ပုံကျော်ပြီး တွဲရပါမည်)</span>
+        </div>
+    </div>
+
+    <!-- Main Shinobi Card Arena -->
+    <main class="flex-grow w-full max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-center">
+        <div id="board-container" class="w-full bg-slate-900/55 backdrop-blur-sm border-2 border-slate-800/90 rounded-3xl p-3.5 sm:p-6 shadow-2xl min-h-[320px] sm:min-h-[380px] flex flex-col justify-center">
+            <!-- Stacks Grid: Numbered ၁, ၂, ၃... (and #1, #2) so skipping 2 piles is effortless -->
+            <div id="cards-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 gap-x-2.5 gap-y-6 sm:gap-x-4 sm:gap-y-7 justify-items-center items-start">
+                <!-- Ninja Cards dynamically rendered here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Shinobi Controls -->
+    <footer class="w-full max-w-6xl mx-auto px-3 pb-5 pt-2">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+            <button id="btn-undo" disabled class="shinobi-btn bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 border border-slate-600/60">
+                <span>↩️</span>
+                <span>နောက်ပြန်ဆုတ်မယ်</span>
+            </button>
+
+            <button id="btn-hint" class="shinobi-btn bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-500 hover:to-cyan-400 text-slate-950 font-bold px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 border border-sky-300/60">
+                <span>✨</span>
+                <span>အကြံဉာဏ်ယူမယ်</span>
+            </button>
+
+            <button id="btn-reset" class="shinobi-btn bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 border border-amber-500/40">
+                <span>🔄</span>
+                <span>အစကပြန်စီမယ်</span>
+            </button>
+
+            <button id="btn-new" class="shinobi-btn bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-slate-950 font-extrabold px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl text-xs sm:text-sm flex items-center gap-2 border border-amber-200/60">
+                <span>🍥</span>
+                <span>အသစ်ပြန်စမယ်</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- How to Play Scroll Modal -->
+    <div id="help-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="modal-pop bg-slate-900 border-2 border-orange-500/70 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl text-slate-100">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-amber-400 flex items-center gap-2">
+                    <span>📜</span>
+                    <span>နင်ဂျာကဒ်စီဂိမ်း ကစားနည်းလမ်းညွှန်</span>
+                </h2>
+                <button id="close-help" class="text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center font-bold">✕</button>
+            </div>
+            
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed text-slate-200">
+                <div class="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
+                    <p class="font-bold text-orange-400 mb-1">🎯 မစ်ရှင် ရည်ရွယ်ချက်</p>
+                    <p>ချထားသော Naruto နင်ဂျာကဒ်များ (၈ ကဒ်၊ ၁၂ ကဒ်၊ ၁၄ ကဒ် သို့မဟုတ် ၁၆ ကဒ်) အားလုံးကို <strong>၂ ထပ်စီ (စုံတွဲများ)</strong> ဖြစ်သွားအောင် တွဲပေးရပါမည်။</p>
+                </div>
+
+                <div class="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
+                    <p class="font-bold text-sky-400 mb-1">⚡ နှစ်ခုကျော် စည်းမျဉ်း (Skip Two)</p>
+                    <ul class="list-disc list-inside space-y-1.5">
+                        <li>ကဒ်တစ်ခုကို ရွှေ့လိုပါက ၎င်း၏ <strong>ဘယ်ဘက် သို့မဟုတ် ညာဘက်တွင် ၂ ပုံတိတိ ကျော်ပြီး</strong> ၃ ခုမြောက် ကဒ်ပေါ်သို့ ထပ်ရပါမည်။ (ဥပမာ - နံပါတ် <b>၄</b> သည် <b>၃</b> နှင့် <b>၂</b> ကိုကျော်ပြီး <b>၁</b> ပေါ်သို့ ထပ်နိုင်သည်)</li>
+                        <li><strong>၂ ထပ်စီတွဲမယ် (စုံတွဲ):</strong> ၁ ထပ်တည်းရှိသေးသော နင်ဂျာကဒ်အချင်းချင်းသာ ထပ်၍ ၂ ထပ်တွဲရပါမည်။ ၂ ထပ်တွဲပြီးသား ကဒ်ပုံများသည် ရွှေတံဆိပ်ဖြင့် ပိတ်သွားမည်ဖြစ်သော်လည်း အလယ်မှ ကျော်သွားသည့်အခါ ၁ ပုံအဖြစ် ဆက်လက်ရေတွက်ပါမည်။</li>
+                        <li><strong>၁ ပုံတည်းစုမယ်:</strong> ကဒ်ပုံအားလုံးကို ၂ ပုံစီကျော်ပြီး နောက်ဆုံး ၁ ပုံတည်းကျန်သည်အထိ ထပ်သွားရသော ပုံစံဖြစ်သည်။</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
+                    <p class="font-bold text-amber-300 mb-1">✨ Sage Mode အကူအညီ</p>
+                    <p>ဆက်ရွှေ့ရန် စဉ်းစားရခက်နေပါက <strong>"✨ အကြံဉာဏ်ယူမယ်"</strong> ခလုတ်ကို နှိပ်၍ နိုင်မည့်အကွက်ကို ကြည့်ရှုနိုင်ပါသည်။</p>
+                </div>
+            </div>
+
+            <button id="btn-start-playing" class="mt-5 w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold py-3 rounded-2xl text-sm sm:text-base shadow-lg transition">
+                မစ်ရှင် စတင်မယ်!
+            </button>
+        </div>
+    </div>
+
+    <!-- Mission Accomplished / Dead-end Modal -->
+    <div id="result-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="modal-pop bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-orange-500 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl relative overflow-hidden">
+            <div id="result-badge" class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold tracking-widest uppercase mb-2">
+                S-RANK SHINOBI
+            </div>
+            <div id="result-emoji" class="text-5xl sm:text-6xl mb-2">🍥</div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300 mb-2">
+                မစ်ရှင် အောင်မြင်ပါသည်!
+            </h2>
+            <p id="result-desc" class="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed">
+                နင်ဂျာကဒ်အားလုံးကို ၂ ထပ်စီ အောင်မြင်စွာ တွဲနိုင်ခဲ့ပါတယ်။
+            </p>
+            
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 mb-5 flex justify-around text-xs sm:text-sm">
+                <div>
+                    <div class="text-slate-400">ရွှေ့ခဲ့သည့်အကြိမ်</div>
+                    <div id="result-moves" class="text-lg font-bold text-sky-400 mt-0.5">0 ကြိမ်</div>
+                </div>
+                <div class="w-px bg-slate-800"></div>
+                <div>
+                    <div class="text-slate-400">ကြာချိန်</div>
+                    <div id="result-time" class="text-lg font-bold text-amber-300 mt-0.5 font-mono">00:00</div>
+                </div>
+                <div class="w-px bg-slate-800"></div>
+                <div>
+                    <div class="text-slate-400">နောက်ပြန်ဆုတ်</div>
+                    <div id="result-undos" class="text-lg font-bold text-orange-400 mt-0.5">0 ကြိမ်</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button id="btn-modal-undo" class="hidden flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-2xl text-xs sm:text-sm border border-slate-600">
+                    ↩️ နောက်တစ်ကွက်ပြန်ဆုတ်မယ်
+                </button>
+                <button id="btn-modal-replay" class="flex-1 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-3 rounded-2xl text-xs sm:text-sm border border-amber-500/40">
+                    🔄 ဒီပွဲပြန်စမယ်
+                </button>
+                <button id="btn-modal-new" class="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-extrabold py-3 rounded-2xl text-xs sm:text-sm">
+                    🍥 အသစ်ပြန်စမယ်
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * နှစ်ခုကျော် နင်ဂျာကဒ်စီဂိမ်း (Naruto Shinobi Skip Two Card Puzzle)
+         * 16 Custom Illustrated Naruto Character Cards + Guaranteed Solvable Generator + DFS Solver
+         */
+
+        const MYANMAR_DIGITS = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+        function toMyanmarNum(num) {
+            return String(num).split('').map(d => MYANMAR_DIGITS[parseInt(d, 10)] ?? d).join('');
+        }
+
+        // 16 Richly Styled Naruto Anime Characters with Custom Vector Portraits & Element Themes
+        const NARUTO_CHARACTERS = [
+            {
+                id: 'naruto',
+                nameMy: 'နာရူတို',
+                nameEn: 'NARUTO',
+                title: 'Wind • Hokage',
+                elementIcon: '🌀',
+                bgGrad: 'from-orange-500 via-amber-500 to-yellow-600',
+                borderCol: 'border-amber-300',
+                badgeBg: 'bg-orange-950/80 text-amber-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#ffedd5" fill-opacity="0.18"/>
+                    <!-- Spiky Blonde Hair -->
+                    <path d="M22 44 L16 24 L32 31 L38 14 L50 27 L62 14 L68 31 L84 24 L78 44 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                    <!-- Face -->
+                    <path d="M28 42 Q28 76 50 80 Q72 76 72 42 Z" fill="#fed7aa"/>
+                    <!-- Konoha Headband -->
+                    <rect x="25" y="36" width="50" height="10" rx="3" fill="#1e293b"/>
+                    <rect x="37" y="37" width="26" height="8" rx="2" fill="#cbd5e1"/>
+                    <path d="M47 41 c0-1.5 2.5-2 3.5-0.5 c1 1.5-1 3.5-3 3 c-2-0.5-2.5-3.5 0-4.5" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                    <!-- Blue Eyes & Whiskers -->
+                    <circle cx="39" cy="54" r="3.5" fill="#0284c7"/>
+                    <circle cx="61" cy="54" r="3.5" fill="#0284c7"/>
+                    <path d="M29 59 L36 59 M29 63 L36 63 M29 67 L35 66" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M71 59 L64 59 M71 63 L64 63 M71 67 L65 66" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Confident Grin -->
+                    <path d="M41 69 Q50 75 59 69" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'sasuke',
+                nameMy: 'ဆာဆူကေး',
+                nameEn: 'SASUKE',
+                title: 'Lightning • Uchiha',
+                elementIcon: '⚡',
+                bgGrad: 'from-indigo-700 via-blue-800 to-slate-900',
+                borderCol: 'border-sky-400',
+                badgeBg: 'bg-indigo-950/90 text-sky-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#38bdf8" fill-opacity="0.16"/>
+                    <!-- Uchiha Fan Crest Backdrop -->
+                    <circle cx="50" cy="30" r="14" fill="#ef4444"/>
+                    <path d="M36 30 A14 14 0 0 0 64 30 Z" fill="#ffffff"/>
+                    <rect x="47" y="42" width="6" height="10" fill="#ffffff"/>
+                    <!-- Spiky Dark Hair -->
+                    <path d="M20 48 L14 32 L27 36 L26 20 L40 28 L50 18 L60 28 L74 20 L73 36 L86 32 L80 48 Z" fill="#0f172a"/>
+                    <!-- Face -->
+                    <path d="M30 43 Q30 76 50 80 Q70 76 70 43 Z" fill="#ffedd5"/>
+                    <!-- Sharingan & Rinnegan Eyes -->
+                    <circle cx="39" cy="54" r="3.8" fill="#dc2626"/>
+                    <circle cx="39" cy="54" r="1.3" fill="#000"/>
+                    <circle cx="61" cy="54" r="3.8" fill="#a855f7"/>
+                    <circle cx="61" cy="54" r="1.5" fill="#000"/>
+                    <!-- Stoic Mouth -->
+                    <path d="M43 69 L57 69" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'sakura',
+                nameMy: 'ဆာကူရာ',
+                nameEn: 'SAKURA',
+                title: 'Cherry Blossom',
+                elementIcon: '🌸',
+                bgGrad: 'from-pink-500 via-rose-500 to-fuchsia-700',
+                borderCol: 'border-pink-200',
+                badgeBg: 'bg-rose-950/85 text-pink-200',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#fbcfe8" fill-opacity="0.2"/>
+                    <!-- Pink Hair -->
+                    <path d="M24 62 Q22 22 50 20 Q78 22 76 62 L68 55 L68 42 L32 42 L32 55 Z" fill="#f472b6"/>
+                    <!-- Red Headband -->
+                    <path d="M27 35 Q50 30 73 35 L71 42 Q50 38 29 42 Z" fill="#e11d48"/>
+                    <!-- Face -->
+                    <path d="M31 41 Q31 75 50 79 Q69 75 69 41 Z" fill="#ffedd5"/>
+                    <!-- Byakugou Diamond Seal -->
+                    <polygon points="50,43 52.5,47 50,51 47.5,47" fill="#7c3aed"/>
+                    <!-- Emerald Eyes -->
+                    <circle cx="39" cy="56" r="3.8" fill="#10b981"/>
+                    <circle cx="61" cy="56" r="3.8" fill="#10b981"/>
+                    <path d="M43 69 Q50 74 57 69" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'kakashi',
+                nameMy: 'ကာကာရှီ',
+                nameEn: 'KAKASHI',
+                title: 'Copy Ninja',
+                elementIcon: '👁️',
+                bgGrad: 'from-slate-600 via-teal-700 to-slate-900',
+                borderCol: 'border-teal-300',
+                badgeBg: 'bg-slate-950/90 text-teal-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#5eead4" fill-opacity="0.15"/>
+                    <!-- Silver Gravity Hair -->
+                    <path d="M26 44 L22 25 L36 30 L45 14 L58 26 L72 18 L74 36 L82 42 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                    <!-- Face -->
+                    <path d="M30 42 Q30 76 50 80 Q70 76 70 42 Z" fill="#fed7aa"/>
+                    <!-- Slanted Headband covering Left Eye -->
+                    <path d="M27 37 L73 45 L71 53 L26 44 Z" fill="#1e293b"/>
+                    <rect x="43" y="40" width="22" height="7" rx="1.5" fill="#cbd5e1" transform="rotate(10 54 43)"/>
+                    <!-- Ninja Mask -->
+                    <path d="M29 55 Q50 58 71 55 Q68 78 50 80 Q32 78 29 55 Z" fill="#1e293b"/>
+                    <!-- Visible Sharingan Eye -->
+                    <circle cx="39" cy="51" r="3.6" fill="#dc2626"/>
+                    <circle cx="39" cy="51" r="1.2" fill="#000"/>
+                </svg>`
+            },
+            {
+                id: 'itachi',
+                nameMy: 'အီတာချီ',
+                nameEn: 'ITACHI',
+                title: 'Akatsuki • Crow',
+                elementIcon: '☁️',
+                bgGrad: 'from-red-700 via-rose-900 to-neutral-950',
+                borderCol: 'border-red-400',
+                badgeBg: 'bg-neutral-950/90 text-red-400',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#ef4444" fill-opacity="0.18"/>
+                    <!-- Long Black Hair -->
+                    <path d="M24 72 Q22 24 50 22 Q78 24 76 72 L68 72 L68 42 L32 42 L32 72 Z" fill="#09090b"/>
+                    <!-- Scratched Konoha Headband -->
+                    <rect x="28" y="34" width="44" height="9" rx="2" fill="#18181b"/>
+                    <rect x="38" y="35" width="24" height="7" rx="1.5" fill="#a1a1aa"/>
+                    <line x1="40" y1="38.5" x2="60" y2="38.5" stroke="#dc2626" stroke-width="2"/>
+                    <!-- Face & Stress Lines -->
+                    <path d="M32 42 Q32 75 50 79 Q68 75 68 42 Z" fill="#ffedd5"/>
+                    <path d="M36 56 L33 64 M64 56 L67 64" stroke="#78716c" stroke-width="1.5" stroke-linecap="round"/>
+                    <!-- Mangekyou Eyes -->
+                    <circle cx="40" cy="53" r="3.8" fill="#dc2626"/>
+                    <circle cx="60" cy="53" r="3.8" fill="#dc2626"/>
+                    <path d="M44 69 L56 69" stroke="#44403c" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'gaara',
+                nameMy: 'ဂါအာရာ',
+                nameEn: 'GAARA',
+                title: 'Sand • Kazekage',
+                elementIcon: '🏜️',
+                bgGrad: 'from-red-800 via-amber-800 to-stone-900',
+                borderCol: 'border-amber-400',
+                badgeBg: 'bg-stone-950/90 text-amber-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#d97706" fill-opacity="0.18"/>
+                    <!-- Crimson Hair -->
+                    <path d="M26 48 Q24 22 50 20 Q76 22 74 48 L68 38 L32 38 Z" fill="#991b1b"/>
+                    <!-- Face -->
+                    <path d="M30 38 Q30 75 50 79 Q70 75 70 38 Z" fill="#fef3c7"/>
+                    <!-- Love Kanji Symbol on Forehead -->
+                    <text x="34" y="47" fill="#dc2626" font-size="11" font-weight="bold">愛</text>
+                    <!-- Dark Rimmed Aqua Eyes -->
+                    <circle cx="40" cy="56" r="5" fill="#1c1917"/>
+                    <circle cx="40" cy="56" r="3" fill="#2dd4bf"/>
+                    <circle cx="60" cy="56" r="5" fill="#1c1917"/>
+                    <circle cx="60" cy="56" r="3" fill="#2dd4bf"/>
+                    <path d="M44 69 L56 69" stroke="#57534e" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'hinata',
+                nameMy: 'ဟီနာတာ',
+                nameEn: 'HINATA',
+                title: 'Byakugan Princess',
+                elementIcon: '🔮',
+                bgGrad: 'from-purple-600 via-indigo-700 to-slate-900',
+                borderCol: 'border-purple-300',
+                badgeBg: 'bg-purple-950/90 text-purple-200',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#c084fc" fill-opacity="0.18"/>
+                    <!-- Dark Indigo Hair -->
+                    <path d="M23 70 Q22 22 50 20 Q78 22 77 70 L68 70 L68 44 L32 44 L32 70 Z" fill="#1e1b4b"/>
+                    <!-- Bangs -->
+                    <path d="M30 34 L38 46 L44 36 L50 47 L56 36 L62 46 L70 34 Z" fill="#1e1b4b"/>
+                    <!-- Face -->
+                    <path d="M31 42 Q31 75 50 79 Q69 75 69 42 Z" fill="#ffedd5"/>
+                    <!-- Lavender Byakugan Eyes -->
+                    <circle cx="40" cy="55" r="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.2"/>
+                    <circle cx="60" cy="55" r="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.2"/>
+                    <!-- Gentle Smile & Blush -->
+                    <ellipse cx="35" cy="62" rx="3" ry="1.5" fill="#fda4af"/>
+                    <ellipse cx="65" cy="62" rx="3" ry="1.5" fill="#fda4af"/>
+                    <path d="M45 68 Q50 72 55 68" fill="none" stroke="#9f1239" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'shikamaru',
+                nameMy: 'ရှီကာမာရူ',
+                nameEn: 'SHIKAMARU',
+                title: 'Shadow Strategist',
+                elementIcon: '♟️',
+                bgGrad: 'from-emerald-700 via-teal-800 to-slate-900',
+                borderCol: 'border-emerald-400',
+                badgeBg: 'bg-emerald-950/90 text-emerald-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#34d399" fill-opacity="0.15"/>
+                    <!-- Spiky Pineapple Ponytail -->
+                    <path d="M42 26 L36 12 L50 18 L64 12 L58 26 Z" fill="#0f172a"/>
+                    <path d="M28 45 Q28 24 50 24 Q72 24 72 45 Z" fill="#0f172a"/>
+                    <!-- Face -->
+                    <path d="M30 40 Q30 75 50 79 Q70 75 70 40 Z" fill="#fed7aa"/>
+                    <!-- Sharp Calm Eyes -->
+                    <path d="M34 53 L44 54 L35 56 Z" fill="#1e293b"/>
+                    <path d="M66 53 L56 54 L65 56 Z" fill="#1e293b"/>
+                    <path d="M44 68 Q50 66 56 68" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'jiraiya',
+                nameMy: 'ဂျီရိုင်းယား',
+                nameEn: 'JIRAIYA',
+                title: 'Toad Sage • Sannin',
+                elementIcon: '🐸',
+                bgGrad: 'from-red-600 via-orange-700 to-slate-900',
+                borderCol: 'border-orange-300',
+                badgeBg: 'bg-red-950/90 text-amber-200',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#fb923c" fill-opacity="0.18"/>
+                    <!-- Wild White Hair -->
+                    <path d="M18 74 L22 30 L36 16 L50 24 L64 16 L78 30 L82 74 L68 74 L68 42 L32 42 L32 74 Z" fill="#f8fafc"/>
+                    <!-- Horned Oil Headband -->
+                    <rect x="30" y="34" width="40" height="10" rx="2" fill="#dc2626"/>
+                    <text x="43" y="42" fill="#fff" font-size="9" font-weight="bold">油</text>
+                    <!-- Face & Red Kabuki Lines -->
+                    <path d="M32 44 Q32 76 50 80 Q68 76 68 44 Z" fill="#fed7aa"/>
+                    <path d="M38 56 L36 68 M62 56 L64 68" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="40" cy="53" r="3" fill="#0f172a"/>
+                    <circle cx="60" cy="53" r="3" fill="#0f172a"/>
+                    <path d="M41 70 Q50 76 59 70" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'tsunade',
+                nameMy: 'ဆူနာဒဲ',
+                nameEn: 'TSUNADE',
+                title: 'Fifth Hokage',
+                elementIcon: '💚',
+                bgGrad: 'from-emerald-600 via-amber-600 to-slate-900',
+                borderCol: 'border-amber-300',
+                badgeBg: 'bg-emerald-950/90 text-amber-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#fde047" fill-opacity="0.16"/>
+                    <!-- Blonde Twin Tails -->
+                    <path d="M22 68 L26 26 Q50 18 74 26 L78 68 L68 68 L68 42 L32 42 L32 68 Z" fill="#fde047"/>
+                    <!-- Face -->
+                    <path d="M31 40 Q31 75 50 79 Q69 75 69 40 Z" fill="#ffedd5"/>
+                    <!-- Strength of a Hundred Seal -->
+                    <polygon points="50,38 53,43 50,48 47,43" fill="#6d28d9"/>
+                    <!-- Honey Brown Eyes -->
+                    <circle cx="39" cy="55" r="3.6" fill="#92400e"/>
+                    <circle cx="61" cy="55" r="3.6" fill="#92400e"/>
+                    <path d="M43 68 Q50 73 57 68" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'minato',
+                nameMy: 'မီနာတို',
+                nameEn: 'MINATO',
+                title: 'Yellow Flash',
+                elementIcon: '✨',
+                bgGrad: 'from-yellow-500 via-amber-600 to-slate-900',
+                borderCol: 'border-yellow-200',
+                badgeBg: 'bg-amber-950/90 text-yellow-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#fef08a" fill-opacity="0.2"/>
+                    <!-- Golden Flash Hair -->
+                    <path d="M20 52 L16 32 L30 34 L34 16 L48 26 L56 14 L64 28 L80 22 L78 38 L86 48 L72 48 L70 38 L30 38 L28 48 Z" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+                    <!-- Konoha Headband -->
+                    <rect x="29" y="36" width="42" height="9" rx="2" fill="#1e293b"/>
+                    <rect x="39" y="37" width="22" height="7" rx="1.5" fill="#e2e8f0"/>
+                    <!-- Face -->
+                    <path d="M31 44 Q31 76 50 80 Q69 76 69 44 Z" fill="#ffedd5"/>
+                    <circle cx="39" cy="55" r="3.5" fill="#0284c7"/>
+                    <circle cx="61" cy="55" r="3.5" fill="#0284c7"/>
+                    <path d="M42 68 Q50 74 58 68" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'obito',
+                nameMy: 'အိုဘီတို',
+                nameEn: 'OBITO',
+                title: 'Kamui • Tobi',
+                elementIcon: '🎭',
+                bgGrad: 'from-orange-600 via-stone-800 to-neutral-950',
+                borderCol: 'border-orange-400',
+                badgeBg: 'bg-neutral-950/90 text-orange-400',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#f97316" fill-opacity="0.18"/>
+                    <!-- Spiky Dark Hair -->
+                    <path d="M26 45 L24 26 L38 28 L48 16 L60 26 L74 24 L74 45 Z" fill="#09090b"/>
+                    <!-- Swirl Tobi Mask -->
+                    <path d="M29 38 Q29 76 50 80 Q71 76 71 38 Q50 32 29 38 Z" fill="#ea580c" stroke="#9a3412" stroke-width="2"/>
+                    <!-- Swirl Lines -->
+                    <path d="M41 53 C34 45 48 36 58 44 C68 52 62 68 48 70 C36 72 32 60 36 52" fill="none" stroke="#431407" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Single Sharingan Eye Hole -->
+                    <circle cx="41" cy="53" r="4.5" fill="#09090b"/>
+                    <circle cx="41" cy="53" r="2.8" fill="#dc2626"/>
+                </svg>`
+            },
+            {
+                id: 'pain',
+                nameMy: 'ပိန်း',
+                nameEn: 'PAIN',
+                title: 'Rinnegan • Leader',
+                elementIcon: '🟣',
+                bgGrad: 'from-purple-800 via-violet-950 to-neutral-950',
+                borderCol: 'border-purple-400',
+                badgeBg: 'bg-purple-950/90 text-purple-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#a855f7" fill-opacity="0.2"/>
+                    <!-- Spiky Orange Hair -->
+                    <path d="M22 46 L18 28 L32 30 L38 14 L50 24 L62 14 L68 30 L82 28 L78 46 Z" fill="#f97316"/>
+                    <!-- Rain Village Headband -->
+                    <rect x="28" y="36" width="44" height="9" rx="2" fill="#1e1b4b"/>
+                    <rect x="39" y="37" width="22" height="7" rx="1.5" fill="#cbd5e1"/>
+                    <!-- Face & Chakra Piercings -->
+                    <path d="M30 44 Q30 76 50 80 Q70 76 70 44 Z" fill="#ffedd5"/>
+                    <!-- Rinnegan Concentric Eyes -->
+                    <circle cx="39" cy="54" r="4.2" fill="#d8b4fe" stroke="#581c87" stroke-width="1.2"/>
+                    <circle cx="39" cy="54" r="2" fill="none" stroke="#581c87" stroke-width="1"/>
+                    <circle cx="61" cy="54" r="4.2" fill="#d8b4fe" stroke="#581c87" stroke-width="1.2"/>
+                    <circle cx="61" cy="54" r="2" fill="none" stroke="#581c87" stroke-width="1"/>
+                    <!-- Nose & Lip Studs -->
+                    <circle cx="47" cy="61" r="1.3" fill="#475569"/>
+                    <circle cx="53" cy="61" r="1.3" fill="#475569"/>
+                    <path d="M43 69 L57 69" stroke="#334155" stroke-width="1.8"/>
+                </svg>`
+            },
+            {
+                id: 'madara',
+                nameMy: 'မာဒါရာ',
+                nameEn: 'MADARA',
+                title: 'Ghost of Uchiha',
+                elementIcon: '🔥',
+                bgGrad: 'from-rose-800 via-red-950 to-slate-950',
+                borderCol: 'border-rose-400',
+                badgeBg: 'bg-rose-950/90 text-rose-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#f43f5e" fill-opacity="0.2"/>
+                    <!-- Wild Long Mane Hair -->
+                    <path d="M16 74 L20 34 L34 18 L50 26 L66 18 L80 34 L84 74 L68 74 L68 42 L32 42 L32 74 Z" fill="#09090b"/>
+                    <!-- Face -->
+                    <path d="M31 40 Q31 76 50 80 Q69 76 69 40 Z" fill="#ffedd5"/>
+                    <!-- Eternal Mangekyou Eyes -->
+                    <circle cx="40" cy="54" r="4" fill="#dc2626"/>
+                    <circle cx="40" cy="54" r="1.5" fill="#000"/>
+                    <circle cx="60" cy="54" r="4" fill="#dc2626"/>
+                    <circle cx="60" cy="54" r="1.5" fill="#000"/>
+                    <!-- Fierce Smirk -->
+                    <path d="M42 69 Q50 66 58 70" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'rocklee',
+                nameMy: 'ရော့ခ်လီ',
+                nameEn: 'ROCK LEE',
+                title: 'Eight Gates • Taijutsu',
+                elementIcon: '🍃',
+                bgGrad: 'from-green-600 via-emerald-800 to-slate-900',
+                borderCol: 'border-lime-300',
+                badgeBg: 'bg-green-950/90 text-lime-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#84cc16" fill-opacity="0.18"/>
+                    <!-- Shiny Bowl Cut Hair -->
+                    <path d="M26 48 Q26 20 50 20 Q74 20 74 48 L68 44 L32 44 Z" fill="#09090b"/>
+                    <path d="M35 28 Q50 24 65 28" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                    <!-- Face -->
+                    <path d="M30 43 Q30 76 50 80 Q70 76 70 43 Z" fill="#fed7aa"/>
+                    <!-- Thick Bushy Eyebrows -->
+                    <path d="M33 48 Q40 45 45 49" fill="none" stroke="#09090b" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M67 48 Q60 45 55 49" fill="none" stroke="#09090b" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Round Determined Eyes -->
+                    <circle cx="40" cy="56" r="4.5" fill="#ffffff" stroke="#09090b" stroke-width="1.5"/>
+                    <circle cx="40" cy="56" r="2.2" fill="#09090b"/>
+                    <circle cx="60" cy="56" r="4.5" fill="#ffffff" stroke="#09090b" stroke-width="1.5"/>
+                    <circle cx="60" cy="56" r="2.2" fill="#09090b"/>
+                    <!-- Thumbs-Up Smile -->
+                    <path d="M41 68 Q50 75 59 68" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'kurama',
+                nameMy: 'ကူရာမာ',
+                nameEn: 'KURAMA',
+                title: 'Nine-Tails • Kyuubi',
+                elementIcon: '🦊',
+                bgGrad: 'from-amber-500 via-orange-600 to-red-800',
+                borderCol: 'border-yellow-300',
+                badgeBg: 'bg-red-950/90 text-yellow-300',
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="44" fill="#fef08a" fill-opacity="0.22"/>
+                    <!-- Long Fox Ears -->
+                    <polygon points="24,46 18,12 42,32" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+                    <polygon points="76,46 82,12 58,32" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+                    <!-- Fox Head -->
+                    <path d="M24 44 L50 26 L76 44 L66 74 L50 82 L34 74 Z" fill="#f97316"/>
+                    <!-- Fierce Red Slit Eyes -->
+                    <polygon points="33,50 45,54 36,57" fill="#fef08a"/>
+                    <line x1="39" y1="50" x2="39" y2="57" stroke="#dc2626" stroke-width="2"/>
+                    <polygon points="67,50 55,54 64,57" fill="#fef08a"/>
+                    <line x1="61" y1="50" x2="61" y2="57" stroke="#dc2626" stroke-width="2"/>
+                    <!-- Snout & Whisker Fur -->
+                    <polygon points="46,66 54,66 50,71" fill="#1c1917"/>
+                    <path d="M38 72 L50 76 L62 72" fill="none" stroke="#431407" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        // --- Game State ---
+        let state = {
+            cardCount: 8,           // 8, 12, 14, or 16
+            mode: 'pairs',          // 'pairs' or 'single_pile'
+            initialDeck: [],
+            stacks: [],
+            selectedIdx: null,
+            validTargets: [],
+            hintMove: null,
+            history: [],
+            moves: 0,
+            undoCount: 0,
+            seconds: 0,
+            timerInterval: null,
+            lastLandedIdx: null
+        };
+
+        // --- Web Audio API Sound Effects (Chakra & Kunai Sounds) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type = 'sine', duration = 0.08, vol = 0.08) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        const sounds = {
+            select: () => playTone(580, 'triangle', 0.06, 0.07),
+            move: () => {
+                playTone(420, 'sine', 0.07, 0.09);
+                setTimeout(() => playTone(720, 'triangle', 0.1, 0.08), 55);
+            },
+            invalid: () => playTone(165, 'sawtooth', 0.12, 0.06),
+            win: () => {
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                    setTimeout(() => playTone(f, 'triangle', 0.24, 0.11), i * 110);
+                });
+            }
+        };
+
+        // --- Core Rules: Valid Targets & Solvability ---
+        function getValidTargetsForIndex(idx, stacks = state.stacks, mode = state.mode) {
+            const targets = [];
+            const sourceStack = stacks[idx];
+            if (!sourceStack) return targets;
+
+            // In 'pairs' mode, only a single card (length === 1) can jump onto another single card (length === 1)
+            if (mode === 'pairs' && sourceStack.length !== 1) {
+                return targets;
+            }
+
+            // Left jump: skips idx-1 and idx-2, lands on idx-3
+            const leftIdx = idx - 3;
+            if (leftIdx >= 0) {
+                if (mode === 'single_pile' || stacks[leftIdx].length === 1) {
+                    targets.push(leftIdx);
+                }
+            }
+
+            // Right jump: skips idx+1 and idx+2, lands on idx+3
+            const rightIdx = idx + 3;
+            if (rightIdx < stacks.length) {
+                if (mode === 'single_pile' || stacks[rightIdx].length === 1) {
+                    targets.push(rightIdx);
+                }
+            }
+
+            return targets;
+        }
+
+        function hasAnyValidMove(stacks = state.stacks, mode = state.mode) {
+            for (let i = 0; i < stacks.length; i++) {
+                if (getValidTargetsForIndex(i, stacks, mode).length > 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function checkWinCondition(stacks = state.stacks, mode = state.mode) {
+            if (mode === 'pairs') {
+                return stacks.length === state.cardCount / 2 && stacks.every(s => s.length === 2);
+            } else {
+                return stacks.length === 1;
+            }
+        }
+
+        // --- Guaranteed 100% Solvable Deal Generator ---
+        function generateDeck(count) {
+            const pool = [...NARUTO_CHARACTERS];
+            // Fisher-Yates Shuffle
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.slice(0, count).map(char => ({ ...char }));
+        }
+
+        function startNewGame(newDeal = true) {
+            clearInterval(state.timerInterval);
+            if (newDeal || state.initialDeck.length !== state.cardCount) {
+                state.initialDeck = generateDeck(state.cardCount);
+            }
+            state.stacks = state.initialDeck.map(card => [{ ...card }]);
+            state.selectedIdx = null;
+            state.validTargets = [];
+            state.hintMove = null;
+            state.history = [];
+            state.moves = 0;
+            state.undoCount = 0;
+            state.seconds = 0;
+            state.lastLandedIdx = null;
+
+            hideResultModal();
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.seconds++;
+                updateTimerDisplay();
+            }, 1000);
+
+            setStatus('🌀', 'ရွှေ့လိုသော နင်ဂျာကဒ်တစ်ခုကို နှိပ်ပါ (အလယ်မှာ ၂ ပုံကျော်ပြီး တွဲရပါမည်)');
+            render();
+        }
+
+        // --- Player Interaction Handlers ---
+        function handleStackClick(idx) {
+            state.hintMove = null;
+
+            // Case 1: Clicking a valid highlighted target -> Execute Move!
+            if (state.selectedIdx !== null && state.validTargets.includes(idx)) {
+                executeMove(state.selectedIdx, idx);
+                return;
+            }
+
+            // Case 2: Clicking the already selected stack -> Deselect
+            if (state.selectedIdx === idx) {
+                state.selectedIdx = null;
+                state.validTargets = [];
+                sounds.select();
+                setStatus('🌀', 'ရွှေ့လိုသော နင်ဂျာကဒ်တစ်ခုကို နှိပ်ပါ');
+                render();
+                return;
+            }
+
+            // Case 3: Selecting a new stack
+            const clickedStack = state.stacks[idx];
+            if (state.mode === 'pairs' && clickedStack.length === 2) {
+                sounds.invalid();
+                setStatus('🔒', 'ဤနင်ဂျာကဒ်ပုံသည် ၂ ထပ်တွဲပြီးသားဖြစ်၍ ထပ်ရွှေ့၍မရပါ (အလယ်မှ ကျော်သွား၍သာ ရပါမည်)');
+                render();
+                return;
+            }
+
+            const targets = getValidTargetsForIndex(idx);
+            state.selectedIdx = idx;
+            state.validTargets = targets;
+
+            const charName = clickedStack[clickedStack.length - 1].nameMy;
+            const posNum = toMyanmarNum(idx + 1);
+
+            if (targets.length === 0) {
+                sounds.invalid();
+                setStatus('🚫', `နံပါတ် (${posNum}) ${charName} သည် ၂ ပုံကျော်ပြီး ထပ်စရာနေရာ မရှိပါ`);
+            } else {
+                sounds.select();
+                const targetLabels = targets.map(t => `(${toMyanmarNum(t + 1)}) ${state.stacks[t][state.stacks[t].length - 1].nameMy}`).join(' သို့မဟုတ် ');
+                setStatus('⚡', `(${posNum}) ${charName} ကို ရွေးထားပါသည် — အပြာရောင်ပြထားသော ${targetLabels} ပေါ်သို့ နှိပ်ပြီးထပ်ပါ`);
+            }
+            render();
+        }
+
+        function executeMove(fromIdx, toIdx) {
+            state.history.push(state.stacks.map(s => s.map(c => ({ ...c }))));
+
+            const movingCards = state.stacks[fromIdx];
+            state.stacks[toIdx] = [...state.stacks[toIdx], ...movingCards];
+            state.stacks.splice(fromIdx, 1);
+
+            const finalTargetIdx = fromIdx < toIdx ? toIdx - 1 : toIdx;
+
+            state.selectedIdx = null;
+            state.validTargets = [];
+            state.moves++;
+            state.lastLandedIdx = finalTargetIdx;
+
+            sounds.move();
+            render();
+
+            if (checkWinCondition()) {
+                clearInterval(state.timerInterval);
+                sounds.win();
+                setTimeout(() => showResultModal(true), 420);
+            } else if (!hasAnyValidMove()) {
+                setTimeout(() => showResultModal(false), 450);
+            } else {
+                setStatus('✅', 'ကောင်းမွန်ပါတယ်! နောက်ထပ် ၂ ပုံကျော်ပြီး ဆက်တွဲပါ');
+            }
+        }
+
+        function handleUndo() {
+            if (state.history.length === 0) return;
+            state.stacks = state.history.pop();
+            state.selectedIdx = null;
+            state.validTargets = [];
+            state.hintMove = null;
+            state.lastLandedIdx = null;
+            state.undoCount++;
+            sounds.select();
+            hideResultModal();
+            setStatus('↩️', 'နောက်တစ်ကွက် ပြန်ဆုတ်လိုက်ပါပြီ');
+            render();
+        }
+
+        // --- Built-in DFS Solver for Guaranteed Winning Hint ---
+        function findWinningMove() {
+            const visited = new Set();
+            const mode = state.mode;
+            const targetCount = state.cardCount;
+
+            function encode(stacks) {
+                return stacks.map(s => s.length).join(',');
+            }
+
+            function dfs(stacks) {
+                if (mode === 'pairs') {
+                    if (stacks.length === targetCount / 2 && stacks.every(s => s.length === 2)) {
+                        return [];
+                    }
+                } else {
+                    if (stacks.length === 1) {
+                        return [];
+                    }
+                }
+
+                const sig = encode(stacks);
+                if (visited.has(sig)) return null;
+                visited.add(sig);
+
+                for (let i = 0; i < stacks.length; i++) {
+                    const targets = getValidTargetsForIndex(i, stacks, mode);
+                    for (const t of targets) {
+                        const nextStacks = stacks.map(s => [...s]);
+                        nextStacks[t] = [...nextStacks[t], ...nextStacks[i]];
+                        nextStacks.splice(i, 1);
+
+                        const path = dfs(nextStacks);
+                        if (path !== null) {
+                            return [{ from: i, to: t }, ...path];
+                        }
+                    }
+                }
+                return null;
+            }
+
+            const solutionPath = dfs(state.stacks);
+            return solutionPath && solutionPath.length > 0 ? solutionPath[0] : null;
+        }
+
+        function handleHint() {
+            const move = findWinningMove();
+            if (move) {
+                state.selectedIdx = move.from;
+                state.validTargets = [move.to];
+                state.hintMove = move;
+                sounds.select();
+                const fromName = state.stacks[move.from][state.stacks[move.from].length - 1].nameMy;
+                const toName = state.stacks[move.to][state.stacks[move.to].length - 1].nameMy;
+                setStatus(
+                    '✨',
+                    `Sage အကြံဉာဏ်: (${toMyanmarNum(move.from + 1)}) ${fromName} ကိုယူပြီး ရွှေရောင်ပြထားသော (${toMyanmarNum(move.to + 1)}) ${toName} ပေါ်သို့ ထပ်ပါ`
+                );
+                render();
+            } else {
+                sounds.invalid();
+                setStatus('⚠️', 'လက်ရှိအနေအထားမှ အနိုင်ရရန် လမ်းကြောင်းပိတ်သွားပါပြီ — "နောက်ပြန်ဆုတ်မယ်" ကိုနှိပ်ပြီး ပြန်ပြင်ကြည့်ပါ');
+            }
+        }
+
+        // --- Rendering Shinobi Cards ---
+        function render() {
+            const grid = document.getElementById('cards-grid');
+            grid.innerHTML = '';
+
+            state.stacks.forEach((stack, idx) => {
+                const isPaired = stack.length >= 2;
+                const topCard = stack[stack.length - 1];
+                const bottomCard = stack.length >= 2 ? stack[0] : null;
+
+                const isSelected = state.selectedIdx === idx;
+                const isTarget = state.validTargets.includes(idx);
+                const isHintFrom = state.hintMove && state.hintMove.from === idx;
+                const isHintTo = state.hintMove && state.hintMove.to === idx;
+                const isLanded = state.lastLandedIdx === idx;
+
+                // Wrapper Slot
+                const slot = document.createElement('div');
+                slot.className = `stack-slot flex flex-col items-center w-full max-w-[104px] sm:max-w-[118px] cursor-pointer ${
+                    isSelected ? 'stack-selected' : ''
+                } ${isTarget ? 'stack-target' : ''} ${isHintFrom ? 'stack-hint-from' : ''} ${
+                    isHintTo ? 'stack-hint-to' : ''
+                }`;
+                slot.onclick = () => handleStackClick(idx);
+
+                // Top Index Badge (၁, ၂, ၃...) + Stack Height Status
+                const badgeRow = document.createElement('div');
+                badgeRow.className = 'w-full flex items-center justify-between px-1 mb-1.5';
+                badgeRow.innerHTML = `
+                    <span class="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full shadow ${
+                        isTarget || isHintTo
+                            ? 'bg-sky-400 text-slate-950'
+                            : isSelected
+                            ? 'bg-orange-500 text-slate-950'
+                            : 'bg-slate-800 text-amber-300 border border-slate-700'
+                    }">${toMyanmarNum(idx + 1)}</span>
+                    ${
+                        stack.length > 1
+                            ? `<span class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/50">${toMyanmarNum(stack.length)} ထပ်</span>`
+                            : `<span class="text-[10px] text-slate-400">၁ ကဒ်</span>`
+                    }
+                `;
+                slot.appendChild(badgeRow);
+
+                // Card Container
+                const cardContainer = document.createElement('div');
+                cardContainer.className = 'relative w-full aspect-[2.45/3.5]';
+
+                // Underlay Partner Card (when 2+ cards stacked)
+                if (bottomCard) {
+                    const underCard = document.createElement('div');
+                    underCard.className = `ninja-card absolute inset-0 translate-y-2.5 translate-x-1.5 opacity-95 bg-gradient-to-br ${bottomCard.bgGrad} border border-amber-300/70 pointer-events-none`;
+                    underCard.innerHTML = `
+                        <div class="p-1.5 flex items-start justify-between text-[10px] font-bold text-white/90">
+                            <span>${bottomCard.elementIcon}</span>
+                            <span class="truncate max-w-[65%]">${bottomCard.nameMy}</span>
+                        </div>
+                    `;
+                    cardContainer.appendChild(underCard);
+                }
+
+                // Active Top Ninja Card
+                const mainCard = document.createElement('div');
+                mainCard.className = `ninja-card top-card absolute inset-0 flex flex-col justify-between p-1.5 sm:p-2 bg-gradient-to-b ${topCard.bgGrad} border-2 ${
+                    isPaired && state.mode === 'pairs' ? 'border-amber-300 ring-2 ring-amber-400/40' : topCard.borderCol
+                } ${isLanded ? 'animate-land' : ''}`;
+
+                mainCard.innerHTML = `
+                    <!-- Card Header: Element Icon & Seal -->
+                    <div class="flex items-center justify-between w-full z-10">
+                        <span class="text-xs sm:text-sm bg-black/35 backdrop-blur-sm px-1.5 py-0.5 rounded-lg border border-white/15">
+                            ${topCard.elementIcon}
+                        </span>
+                        ${
+                            isPaired && state.mode === 'pairs'
+                                ? `<span class="bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md shadow flex items-center gap-0.5" title="စုံတွဲပြီးစီး">
+                                    🔒 တွဲပြီး
+                                   </span>`
+                                : `<span class="text-[9px] font-['Inter'] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/30 text-white/80">
+                                    SHINOBI
+                                   </span>`
+                        }
+                    </div>
+
+                    <!-- Character Stylized Vector Portrait -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto my-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.6)]">
+                        ${topCard.svg}
+                    </div>
+
+                    <!-- Character Nameplate Footer -->
+                    <div class="w-full ${topCard.badgeBg} backdrop-blur-sm rounded-lg px-1.5 py-1 text-center border border-white/15 z-10">
+                        <div class="text-[11px] sm:text-xs font-bold leading-tight truncate text-white">
+                            ${topCard.nameMy}
+                        </div>
+                        <div class="text-[8px] sm:text-[9px] font-['Inter'] font-bold tracking-wider opacity-80 truncate">
+                            ${topCard.nameEn}
+                        </div>
+                    </div>
+
+                    ${
+                        isTarget || isHintTo
+                            ? `<div class="absolute inset-x-1.5 top-1/2 -translate-y-1/2 bg-sky-500/95 text-slate-950 text-[10px] sm:text-xs font-extrabold text-center py-1 rounded-xl shadow-lg border border-white z-20">
+                                ဒီပေါ်ထပ်မယ်
+                               </div>`
+                            : ''
+                    }
+                `;
+
+                cardContainer.appendChild(mainCard);
+                slot.appendChild(cardContainer);
+                grid.appendChild(slot);
+            });
+
+            state.lastLandedIdx = null;
+
+            // Update Stats & Controls
+            document.getElementById('stat-moves').textContent = toMyanmarNum(state.moves);
+            document.getElementById('btn-undo').disabled = state.history.length === 0;
+
+            const progressEl = document.getElementById('stat-progress');
+            if (state.mode === 'pairs') {
+                const completedPairs = state.stacks.filter(s => s.length === 2).length;
+                const totalPairs = state.cardCount / 2;
+                progressEl.textContent = `${toMyanmarNum(completedPairs)} / ${toMyanmarNum(totalPairs)} တွဲ`;
+            } else {
+                progressEl.textContent = `ကျန် ${toMyanmarNum(state.stacks.length)} ပုံ`;
+            }
+        }
+
+        // --- UI Helpers ---
+        function setStatus(icon, text) {
+            document.getElementById('status-icon').textContent = icon;
+            document.getElementById('status-text').textContent = text;
+        }
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('stat-timer').textContent = formatTime(state.seconds);
+        }
+
+        function showResultModal(isWin) {
+            const modal = document.getElementById('result-modal');
+            const badge = document.getElementById('result-badge');
+            const emoji = document.getElementById('result-emoji');
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+            const undoBtn = document.getElementById('btn-modal-undo');
+
+            document.getElementById('result-moves').textContent = `${toMyanmarNum(state.moves)} ကြိမ်`;
+            document.getElementById('result-time').textContent = formatTime(state.seconds);
+            document.getElementById('result-undos').textContent = `${toMyanmarNum(state.undoCount)} ကြိမ်`;
+
+            if (isWin) {
+                // Rank evaluation based on undos
+                let rankText = 'S-RANK HOKAGE LEVEL';
+                if (state.undoCount > 0 && state.undoCount <= 2) rankText = 'A-RANK JONIN LEVEL';
+                else if (state.undoCount > 2) rankText = 'B-RANK CHUNIN LEVEL';
+
+                badge.textContent = rankText;
+                badge.className = 'inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold tracking-widest uppercase mb-2';
+                emoji.textContent = '🍥';
+                title.textContent = 'မစ်ရှင် အောင်မြင်ပါသည်!';
+                title.className = 'text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300 mb-2';
+                desc.textContent =
+                    state.mode === 'pairs'
+                        ? `နင်ဂျာကဒ် ${toMyanmarNum(state.cardCount)} ကဒ်လုံးကို ၂ ထပ်စီ (${toMyanmarNum(state.cardCount / 2)} တွဲ) အောင်မြင်စွာ တွဲနိုင်ခဲ့ပါတယ်။`
+                        : `နင်ဂျာကဒ် ${toMyanmarNum(state.cardCount)} ကဒ်လုံးကို ၁ ပုံတည်းဖြစ်အောင် အောင်မြင်စွာ စုစည်းနိုင်ခဲ့ပါတယ်။`;
+                undoBtn.classList.add('hidden');
+            } else {
+                badge.textContent = 'MISSION STALLED';
+                badge.className = 'inline-block px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs font-extrabold tracking-widest uppercase mb-2';
+                emoji.textContent = '🌀';
+                title.textContent = 'ဆက်ရွှေ့စရာ အကွက်မရှိတော့ပါ';
+                title.className = 'text-xl sm:text-2xl font-bold text-rose-400 mb-2';
+                desc.textContent = 'လက်ကျန်နင်ဂျာကဒ်များ ၂ ပုံကျော်၍ တွဲရန် မဖြစ်နိုင်တော့ပါ။ နောက်ပြန်ဆုတ်၍ ပြန်ကြိုးစားကြည့်ပါ။';
+                undoBtn.classList.remove('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideResultModal() {
+            const modal = document.getElementById('result-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- Event Listeners ---
+        document.querySelectorAll('.count-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const count = parseInt(btn.dataset.count, 10);
+                state.cardCount = count;
+
+                document.querySelectorAll('.count-btn').forEach(b => {
+                    b.classList.remove('bg-gradient-to-r', 'from-orange-500', 'to-amber-500', 'text-slate-950', 'shadow');
+                    b.classList.add('text-slate-300', 'hover:bg-slate-800');
+                });
+                btn.classList.add('bg-gradient-to-r', 'from-orange-500', 'to-amber-500', 'text-slate-950', 'shadow');
+                btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+
+                startNewGame(true);
+            });
+        });
+
+        document.getElementById('mode-select').addEventListener('change', (e) => {
+            state.mode = e.target.value;
+            startNewGame(false);
+        });
+
+        document.getElementById('btn-undo').addEventListener('click', handleUndo);
+        document.getElementById('btn-hint').addEventListener('click', handleHint);
+        document.getElementById('btn-reset').addEventListener('click', () => startNewGame(false));
+        document.getElementById('btn-new').addEventListener('click', () => startNewGame(true));
+
+        // Modal Controls
+        const helpModal = document.getElementById('help-modal');
+        const openHelp = () => {
+            helpModal.classList.remove('hidden');
+            helpModal.classList.add('flex');
+        };
+        const closeHelp = () => {
+            helpModal.classList.add('hidden');
+            helpModal.classList.remove('flex');
+        };
+
+        document.getElementById('btn-help').addEventListener('click', openHelp);
+        document.getElementById('btn-help-desktop').addEventListener('click', openHelp);
+        document.getElementById('close-help').addEventListener('click', closeHelp);
+        document.getElementById('btn-start-playing').addEventListener('click', closeHelp);
+
+        document.getElementById('btn-modal-undo').addEventListener('click', handleUndo);
+        document.getElementById('btn-modal-replay').addEventListener('click', () => startNewGame(false));
+        document.getElementById('btn-modal-new').addEventListener('click', () => startNewGame(true));
+
+        // Start on Window Load
+        window.onload = function () {
+            startNewGame(true);
+        };
+    </script>
+</body>
+</html>
